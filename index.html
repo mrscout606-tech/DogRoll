@@ -1,248 +1,221 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElectroGuía Bogotá | Aprende y Optimiza tu Consumo de Energía</title>
-    <meta name="description" content="Explora guías detalladas sobre la electricidad en Bogotá: seguridad, ahorro energético, comprensión de tu factura y soluciones a problemas comunes. Un recurso educativo para tu hogar.">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="Carol Johana Ramirez Parra">
-    
-    <!-- Open Graph for Social Media and SEO -->
-    <meta property="og:title" content="ElectroGuía Bogotá | Tu Manual Completo de Electricidad Doméstica">
-    <meta property="og:description" content="Pautas, consejos y tutoriales para entender, usar y optimizar la electricidad en tu hogar en Bogotá. ¡Conviértete en un experto!">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.tudominio.com">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #d97706;
-            --primary-hover: #b45309;
-            --dark: #1f2937;
-            --light: #f3f4f6;
-            --white: #ffffff;
-            --text-muted: #4b5563;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { line-height: 1.6; color: var(--dark); background-color: var(--light); scroll-behavior: smooth; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark); }
-        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto; }
-        
-        .btn {
-            display: inline-block; background-color: var(--primary); color: var(--white);
-            padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: 600;
-            transition: background 0.3s ease; border: none; cursor: pointer; font-size: 1.1rem;
-        }
-        .btn:hover { background-color: var(--primary-hover); }
-
-        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
-        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-decoration: none; }
-        .nav-links { display: flex; gap: 20px; list-style: none; }
-        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s ease; }
-        .nav-links a:hover { color: var(--primary); }
-
-        .hero {
-            background: linear-gradient(rgba(31, 41, 55, 0.8), rgba(31, 41, 55, 0.8)), url('https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-            color: var(--white); padding: 120px 0; text-align: center;
-        }
-        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
-        .hero p { font-size: 1.2rem; margin-bottom: 40px; max-width: 800px; margin: 0 auto 40px auto; color: #d1d5db; }
-
-        .benefits { padding: 80px 0; background: var(--white); }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
-        .card { background: var(--light); padding: 40px 30px; border-radius: 12px; text-align: center; transition: transform 0.3s ease; }
-        .card:hover { transform: translateY(-5px); }
-        .card-icon { font-size: 3rem; color: var(--primary); margin-bottom: 20px; display: block; }
-        
-        .services { padding: 80px 0; background: #fafafa; }
-        .service-row { display: flex; align-items: center; gap: 50px; margin-bottom: 60px; }
-        .service-row:nth-child(even) { flex-direction: row-reverse; }
-        .service-content { flex: 1; }
-        .service-image { flex: 1; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .service-image img { width: 100%; display: block; }
-
-        .proof { padding: 80px 0; background: var(--white); }
-        .proof-box { background: var(--light); padding: 40px; border-left: 5px solid var(--primary); border-radius: 0 12px 12px 0; font-style: italic; color: var(--text-muted); }
-
-        .contact-section { padding: 80px 0; background: var(--dark); color: var(--white); }
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-        .contact-info h3 { margin-bottom: 20px; color: var(--primary); }
-        .info-list { list-style: none; margin-bottom: 30px; }
-        .info-list li { margin-bottom: 15px; display: flex; gap: 10px; }
-        .disclaimer { background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 8px; font-size: 0.9rem; color: #d1d5db; }
-
-        form { background: var(--white); padding: 40px; border-radius: 12px; color: var(--dark); }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
-        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
-        .form-group textarea { resize: vertical; min-height: 120px; }
-        
-        #form-message { margin-top: 15px; padding: 15px; border-radius: 6px; display: none; font-weight: 600; }
-        .success-msg { background: #d1fae5; color: #065f46; }
-
-        footer { background: #111827; color: #9ca3af; text-align: center; padding: 30px 0; }
-        .footer-links a { color: #9ca3af; text-decoration: none; margin: 0 10px; }
-        .footer-links a:hover { color: var(--white); }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hero h1 { font-size: 2.5rem; }
-            .service-row, .service-row:nth-child(even) { flex-direction: column; }
-            .contact-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo encontrar vuelos económicos en Colombia | vuelahoy</title>
+<meta name="description" content="Aprende cómo encontrar vuelos económicos, identificar descuentos y aprovechar ofertas en Colombia. Consejos claros para ahorrar en tus viajes, sin cobros ni registros.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://vuelahoy.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="vuelahoy">
+<meta property="og:title" content="Cómo encontrar vuelos económicos en Colombia | vuelahoy">
+<meta property="og:description" content="Aprende cómo encontrar vuelos económicos, identificar descuentos y aprovechar ofertas en Colombia. Consejos claros para ahorrar en tus viajes, sin cobros ni registros.">
+<meta property="og:url" content="https://vuelahoy.onrender.com/">
+<meta property="og:image" content="https://vuelahoy.onrender.com/imagenes/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f5b66">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="imagenes/vista-general-de-un-aeropuerto-con-hero-1024.jpg" imagesrcset="imagenes/vista-general-de-un-aeropuerto-con-hero-640.jpg 640w, imagenes/vista-general-de-un-aeropuerto-con-hero-1024.jpg 1024w" imagesizes="(max-width:900px) 100vw, 48vw" fetchpriority="high">
+<script>document.documentElement.classList.add('con-js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://vuelahoy.onrender.com/#negocio","name":"vuelahoy","url":"https://vuelahoy.onrender.com/","description":"Aprende cómo encontrar vuelos económicos, identificar descuentos y aprovechar ofertas en Colombia. Consejos claros para ahorrar en tus viajes, sin cobros ni registros.","telephone":"+573101234567","email":"mrscout606@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Diagonal 78 # 20C-71,","addressLocality":"Bogota","addressCountry":"CO"},"founder":{"@type":"Person","name":"CAROL JOHANA RAMIREZ PARRA"},"image":"https://vuelahoy.onrender.com/imagenes/compartir.jpg"},{"@type":"WebSite","@id":"https://vuelahoy.onrender.com/#sitio","url":"https://vuelahoy.onrender.com/","name":"vuelahoy","inLanguage":"es","publisher":{"@id":"https://vuelahoy.onrender.com/#negocio"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿En qué fechas hay más descuentos en vuelos?","acceptedAnswer":{"@type":"Answer","text":"Normalmente aparecen en temporadas bajas, eventos especiales o campañas de aerolíneas en Colombia."}},{"@type":"Question","name":"¿Hay que pagar para recibir esta información?","acceptedAnswer":{"@type":"Answer","text":"No, todo el contenido es explicativo y no tiene ningún costo."}},{"@type":"Question","name":"¿Dónde se pueden aplicar los consejos?","acceptedAnswer":{"@type":"Answer","text":"Puedes usarlos al buscar vuelos en portales web o directamente con las aerolíneas mencionadas."}},{"@type":"Question","name":"¿Puedo recibir recomendaciones personalizadas?","acceptedAnswer":{"@type":"Answer","text":"Sí, puedes escribir por WhatsApp para resolver dudas sobre cómo buscar vuelos económicos."}},{"@type":"Question","name":"¿La página vende o reserva tiquetes?","acceptedAnswer":{"@type":"Answer","text":"No, solo se ofrece información y recomendaciones. No se venden ni se gestionan boletos."}},{"@type":"Question","name":"¿Cuáles aerolíneas suelen tener más ofertas?","acceptedAnswer":{"@type":"Answer","text":"Frecuentemente hay promociones en aerolíneas como Avianca, latam y otras, según la temporada."}},{"@type":"Question","name":"¿Desde qué ciudades de Colombia puedo consultar?","acceptedAnswer":{"@type":"Answer","text":"La información sirve para viajeros de todo el país, aunque la atención es desde Bogotá."}},{"@type":"Question","name":"¿Qué ocurre después de escribir por WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Recibes respuesta directa, con aclaraciones o tips adicionales para tu búsqueda de vuelos."}}]}]}</script>
+<style>
+@font-face{font-family:"Newsreader";src:url("fuentes/newsreader.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fuentes/public-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{--marca:#0f5b66;--sobre:#ffffff;--marca-h:#0d4e58;--enlace:#0f5b66;--claro:#6e9ba2;--tenue:#eff4f5;--oscuro:#102226;--tinta:#161e22;--suave:#4f5b62;--linea:#c8d2d7;--r:0px;--ft:"Newsreader",Georgia,"Times New Roman",serif;--fx:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--esp:clamp(3.75rem,8vw,7rem)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fx);font-size:1.0625rem;line-height:1.65;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--ft);font-weight:500;line-height:1.12;letter-spacing:-0.015em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2.3rem,5.83vw,4.43rem)}
+h2{font-size:clamp(1.75rem,3.67vw,2.92rem)}
+h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.005em}
+p{text-wrap:pretty}
+a{color:var(--enlace);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+.oscuro :focus-visible,.hero-foto :focus-visible,footer :focus-visible{outline-color:#fff}
+.ancho{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:1rem;top:1rem;background:#fff;padding:.75rem 1rem;z-index:50}
+.ic{width:1.5rem;height:1.5rem;flex:none}
+.sec{padding-block:var(--esp)}.tenue{background:var(--tenue)}
+.oscuro{background:var(--oscuro);color:#fff}.oscuro p{color:rgba(255,255,255,.78)}
+.suave{color:var(--suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:.8rem 1.6rem;background:var(--marca);color:var(--sobre);border:1.5px solid var(--marca);border-radius:var(--r);font:600 1rem/1.25 var(--fx);text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s}
+.btn:hover{background:var(--marca-h);border-color:var(--marca-h)}
+.btn .ic{width:1.2rem;height:1.2rem}
+.btn-linea{background:transparent;color:inherit;border-color:currentColor}.btn-linea:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.hero-foto .btn-linea:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.aviso-indep{background:var(--tinta);color:#fff;font-size:.9rem;line-height:1.45;padding:.65rem 0;text-align:center}
+.cab{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linea)}
+.cab .ancho{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
+.logo{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--ft);font-weight:600;font-size:1.2rem;line-height:1.15;color:var(--tinta);text-decoration:none;margin-right:auto}
+.logo svg{width:2rem;height:2rem;flex:none}
+.nav{display:flex;align-items:center;gap:1.6rem}
+.nav a:not(.btn){color:var(--tinta);text-decoration:none;font-size:.97rem;font-weight:500;white-space:nowrap}.nav a:not(.btn):hover{color:var(--enlace);text-decoration:underline}
+.nav .btn{min-height:2.75rem;padding:.5rem 1.15rem;font-size:.95rem;white-space:nowrap}
+.abrir{display:none;background:none;border:1px solid var(--linea);border-radius:var(--r);width:2.9rem;height:2.9rem;padding:0;align-items:center;justify-content:center;color:var(--tinta);cursor:pointer}
+@media(max-width:900px){.abrir{display:inline-flex}.con-js .nav{display:none}.con-js .nav.abierto{display:flex}.nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--linea);padding:.5rem 1.25rem 1.25rem}.nav a:not(.btn){padding:.85rem 0;border-bottom:1px solid var(--linea);font-size:1.05rem}.nav .btn{margin-top:1rem;min-height:3.1rem}html:not(.con-js) .nav{position:static}html:not(.con-js) .cab .ancho{flex-wrap:wrap}html:not(.con-js) .abrir{display:none}}
+.lead{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.6;max-width:36em}
+.datos-hero{display:flex;flex-wrap:wrap;gap:1rem 2.25rem;margin-top:2.25rem;padding-top:1.4rem;border-top:1px solid var(--linea);font-size:.97rem}
+.datos-hero li{display:flex;gap:.6rem;align-items:flex-start;max-width:19rem;line-height:1.45}.datos-hero .ic{width:1.25rem;height:1.25rem;color:var(--enlace);margin-top:.1rem}
+.hero-dividido{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);min-height:min(44rem,86vh)}
+.hero-dividido .txt{padding:clamp(3rem,6vw,5.5rem) clamp(1.5rem,5vw,4.5rem) clamp(3rem,6vw,5.5rem) max(1.25rem,calc((100vw - 1160px)/2));align-self:center}
+.hero-dividido .img{position:relative;min-height:20rem}.hero-dividido .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-dividido .lead{margin-top:1.4rem;color:var(--suave)}
+.hero-foto{position:relative;color:#fff;background:var(--oscuro);isolation:isolate;display:flex;align-items:flex-end;min-height:min(46rem,88vh)}
+.hero-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,14,16,.86),rgba(12,14,16,.62) 55%,rgba(12,14,16,.3))}
+.hero-foto .txt{padding-block:clamp(7rem,14vw,11rem) clamp(2.5rem,5vw,4rem);max-width:47rem}.hero-foto .lead{margin-top:1.3rem;color:rgba(255,255,255,.9)}
+.hero-foto .datos-hero{border-color:rgba(255,255,255,.3)}.hero-foto .datos-hero .ic{color:#fff}
+.hero-apilado{padding-top:clamp(3rem,6vw,5.5rem)}
+.hero-apilado .rej{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,5rem);align-items:end}.hero-apilado .lead{color:var(--suave)}
+.hero-apilado .foto{margin-top:clamp(2.5rem,5vw,4rem)}.hero-apilado .foto img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r)}
+.hero-apilado .datos-hero{padding-bottom:1.5rem}
+.hero-bloque{background:var(--marca);color:var(--sobre)}
+.hero-bloque .rej{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(3rem,6vw,5.5rem)}.hero-bloque.sin-foto .rej{grid-template-columns:minmax(0,50rem)}
+.hero-bloque .lead{margin-top:1.3rem}.hero-bloque .btn:not(.btn-linea){background:var(--sobre);color:#0f5b66;border-color:var(--sobre)}
+.hero-bloque .btn-linea:hover{background:var(--sobre);border-color:var(--sobre);color:#0f5b66}
+.hero-bloque .datos-hero{border-color:currentColor}.hero-bloque .datos-hero .ic{color:inherit}.hero-bloque img{width:100%;aspect-ratio:4/5;max-height:34rem;object-fit:cover;border-radius:var(--r)}
+.hero-bloque :focus-visible{outline-color:var(--sobre)}
+.encabezado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem clamp(2rem,6vw,5rem);margin-bottom:clamp(2rem,4vw,3.5rem);align-items:end}.encabezado p{color:var(--suave)}
+.oscuro .encabezado p{color:rgba(255,255,255,.78)}
+.of-lista li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.4rem clamp(2rem,6vw,5rem);padding-block:1.5rem;border-top:1px solid var(--linea)}.of-lista li:last-child{border-bottom:1px solid var(--linea)}
+.of-lista h3{display:flex;gap:.8rem;align-items:center}.of-lista .ic,.of-rejilla .ic{color:var(--enlace)}
+.of-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(2rem,6vw,5rem)}.of-rejilla li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3rem 1.1rem}.of-rejilla .ic{width:1.8rem;height:1.8rem;grid-row:span 2}
+.of-lista p,.of-rejilla p{color:var(--suave)}
+.alcance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(2.5rem,5vw,4rem);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;background:#fff}.alcance.uno{grid-template-columns:1fr}
+.alcance>div{padding:clamp(1.5rem,3vw,2.25rem)}.alcance>div+div{border-left:1px solid var(--linea)}.alcance ul{margin-top:1rem;display:grid;gap:.7rem}.alcance li{display:flex;gap:.7rem;line-height:1.5}.alcance li .ic{width:1.2rem;height:1.2rem;margin-top:.17rem;color:var(--enlace)}.alcance .no .ic{color:var(--suave)}
+.be-foto{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}.be-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}.be-foto.sin-foto{grid-template-columns:minmax(0,46rem)}
+.be-foto ul{margin-top:2rem;display:grid;gap:1.6rem}.be-foto li p,.be-col p{color:var(--suave);margin-top:.3rem}
+.be-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:2.25rem 2.5rem}.be-col li{border-top:2px solid var(--marca);padding-top:1.1rem}
+.be-osc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,5rem)}.be-osc li{padding-block:1.35rem;border-top:1px solid rgba(255,255,255,.22)}.be-osc li p{margin-top:.3rem}
+.pr-linea{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:2.25rem 1.75rem;counter-reset:p}.pr-linea li{counter-increment:p;border-top:1px solid var(--linea);padding-top:1.25rem}
+.pr-linea li::before,.pr-vert li::before{content:counter(p);font:500 1.9rem/1 var(--ft);color:var(--enlace);display:block;margin-bottom:.8rem}.pr-linea p,.pr-vert p{color:var(--suave);margin-top:.35rem}
+.dos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem clamp(2rem,6vw,5rem);align-items:start}
+.pr-vert{counter-reset:p}.pr-vert li{counter-increment:p;display:grid;grid-template-columns:3.2rem minmax(0,1fr);padding-block:1.4rem;border-top:1px solid var(--linea)}.pr-vert li::before{margin:0}
+.prosa p+p{margin-top:1.1rem}.prosa p{max-width:40em}
+.precio{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:1.5rem 3rem;align-items:center;border:1.5px solid var(--marca);border-radius:var(--r);padding:clamp(1.6rem,4vw,3rem);background:#fff}.precio strong{display:block;font:500 clamp(1.25rem,2.2vw,1.65rem)/1.35 var(--ft);margin-block:.8rem .6rem}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2.5rem}.testi blockquote{border-left:2px solid var(--marca);padding-left:1.4rem;font-size:1.12rem}.testi cite{display:block;margin-top:.8rem;font-style:normal;font-size:.97rem;color:var(--suave)}
+.nos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:center}.nos.izquierda>.foto{order:-1}.nos.sin-foto{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.nos .foto img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r)}.nos .prosa{margin-top:1.3rem}
+.ficha{margin-top:1.8rem;border-top:1px solid var(--linea);font-size:1rem}.ficha div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding-block:.7rem;border-bottom:1px solid var(--linea)}.ficha dt{color:var(--suave)}.ficha dd{overflow-wrap:anywhere}
+.faq details{border-top:1px solid var(--linea)}.faq details:last-child{border-bottom:1px solid var(--linea)}.faq summary{display:flex;justify-content:space-between;gap:1.5rem;padding-block:1.2rem;font-weight:600;font-size:1.08rem;line-height:1.4;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary .ic{color:var(--enlace);transition:transform .2s}.faq details[open] summary .ic{transform:rotate(45deg)}.faq details p{padding:0 2.5rem 1.5rem 0;color:var(--suave)}
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}.contacto .lead{margin-top:1rem;font-size:1.0625rem;color:var(--suave)}
+.vias{margin-top:2rem;display:grid;gap:1.15rem}.vias li{display:flex;gap:.9rem;line-height:1.5;overflow-wrap:anywhere}.vias .ic{color:var(--enlace);margin-top:.05rem}.vias span span{display:block;font-size:.93rem;color:var(--suave)}
+form{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:clamp(1.4rem,3.5vw,2.4rem);display:grid;gap:1.15rem}
+.campo label{display:block;font-weight:600;font-size:.98rem;margin-bottom:.4rem}.campo input,.campo textarea{width:100%;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;border:1px solid #868c94;border-radius:min(var(--r),8px);padding:.8rem .9rem}.campo textarea{min-height:7rem;resize:vertical}
+.acepto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;font-size:.95rem;line-height:1.5}.acepto input{width:1.25rem;height:1.25rem;margin:.12rem 0 0;accent-color:var(--enlace)}
+.nota{font-size:.92rem;line-height:1.5;color:var(--suave)}.trampa{position:absolute;left:-9999px}
+footer{background:var(--oscuro);color:rgba(255,255,255,.8);font-size:.97rem;padding-block:clamp(3rem,6vw,4.5rem) 2rem}footer a{color:#fff}footer .rej{display:grid;grid-template-columns:1.5fr 1.2fr 1fr;gap:2.5rem}footer .t{color:#fff;font-family:var(--ft);font-weight:600;font-size:1.1rem;margin-bottom:.9rem}footer li+li{margin-top:.55rem}footer .pie{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.2);font-size:.92rem}footer li,footer p{overflow-wrap:anywhere}
+.legal{padding-block:clamp(2.5rem,6vw,5rem)}.legal .rej{display:grid;grid-template-columns:15rem minmax(0,44rem);gap:3rem clamp(2rem,6vw,5rem)}.legal .cuerpo{overflow-wrap:anywhere}.legal h1{font-size:clamp(2rem,4vw,2.9rem)}.legal .cuerpo h2{font-size:1.35rem;margin:2.5rem 0 .8rem;scroll-margin-top:6rem}.legal .cuerpo p,.legal .cuerpo ul{margin-top:.85rem}.legal .cuerpo li{list-style:disc;margin:.4rem 0 0 1.25rem}
+.legal .datos-caja{background:var(--tenue);border-left:4px solid var(--marca);border-radius:var(--r);padding:1rem 1.25rem;margin-top:1rem}
+.legal .datos-caja ul{margin-top:0}.legal .datos-caja li{list-style:none;margin:.35rem 0 0 0}.legal .datos-caja li:first-child{margin-top:0}
+.indice{position:sticky;top:6.5rem;align-self:start;font-size:.95rem}.indice li{border-top:1px solid var(--linea)}.indice a{display:block;padding:.55rem 0;color:var(--suave);text-decoration:none;line-height:1.4}.indice a:hover{color:var(--enlace);text-decoration:underline}
+.cookies{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--linea);box-shadow:0 -6px 24px rgba(0,0,0,.1);padding:1rem 0}.cookies .ancho{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.cookies p{font-size:.95rem;flex:1 1 22rem}.cookies .btn{min-height:2.75rem;padding:.5rem 1.3rem}.cookies[hidden]{display:none}.cookies .b{display:flex;gap:.7rem}
+.fijo{display:none}
+@media(max-width:900px){.hero-dividido,.hero-apilado .rej,.hero-bloque .rej,.encabezado,.be-foto,.be-osc,.dos,.nos,.nos.sin-foto,.contacto,.legal .rej{grid-template-columns:minmax(0,1fr)}.hero-dividido{min-height:0}.hero-dividido .txt{padding-inline:1.25rem;padding-block:2.75rem}.hero-dividido .img{min-height:0;aspect-ratio:4/3}.be-foto img,.hero-bloque img{aspect-ratio:4/3}.hero-apilado .foto img{aspect-ratio:16/10}.nos.izquierda>.foto{order:0}.indice{position:static}footer .rej{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.of-lista li,.of-rejilla,.alcance,.precio,footer .rej{grid-template-columns:minmax(0,1fr)}.alcance>div+div{border-left:0;border-top:1px solid var(--linea)}.acciones .btn{width:100%}.ficha div{grid-template-columns:minmax(0,1fr);gap:.1rem}.logo{font-size:1.08rem}.datos-hero{flex-direction:column;gap:.8rem}.fijo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--linea);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom))}.fijo .btn{min-height:3rem;padding:.5rem}.con-fijo{padding-bottom:4.4rem}.con-fijo footer{padding-bottom:2.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body>
+<body class="con-fijo">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<div class="aviso-indep"><div class="ancho">Sitio independiente de CAROL JOHANA RAMIREZ PARRA. No es una página de Aerolíneas como Avianca y latam entre otras ni actúa en su nombre.</div></div>
+<header class="cab"><div class="ancho">
+<a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" fill="#0f5b66"/><text x="16" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">V</text></svg><span>vuelahoy</span></a>
+<button class="abrir" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" id="menu" aria-label="Principal">
+<a href="#oferta">Contenido</a>
+<a href="#como-funciona">Cómo funciona</a>
+<a href="#nosotros">Quiénes somos</a>
+<a href="#preguntas">Preguntas</a>
+<a class="btn" href="#contacto">Consultar por WhatsApp</a>
+</nav>
+</div></header>
+<main id="contenido">
+<section class="hero-dividido" id="inicio"><div class="txt"><h1>Cómo encontrar vuelos económicos en Colombia</h1><p class="lead">Guía clara para buscar vuelos baratos, identificar descuentos y aprovechar ofertas según la temporada. Información sin cobros ni intermediarios.</p><div class="acciones"><a class="btn" href="#contacto">Escribir por WhatsApp</a><a class="btn btn-linea" href="tel:+573101234567"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+57 310 123 4567</a></div><ul class="datos-hero"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Colombia, atención desde Bogotá</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Lunes a domingo de 8:00 a.m. a 5:00 p.m.</span></li></ul></div><div class="img"><img src="imagenes/vista-general-de-un-aeropuerto-con-hero-1024.jpg" srcset="imagenes/vista-general-de-un-aeropuerto-con-hero-640.jpg 640w, imagenes/vista-general-de-un-aeropuerto-con-hero-1024.jpg 1024w" sizes="(max-width:900px) 100vw, 48vw" width="1024" height="608" alt="Vista general de un aeropuerto con muchas personas y pantallas de vuelos" fetchpriority="high" decoding="async"></div></section>
+<section class="sec" id="oferta"><div class="ancho">
+<div class="encabezado"><h2>Pasos para ubicar vuelos baratos en línea</h2><p>Recibes información práctica sobre cómo buscar vuelos económicos y aprovechar descuentos según el calendario colombiano.</p></div>
+<ul class="of-lista"><li><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Búsqueda eficiente en portales</h3><p>Aprende a comparar precios y filtrar resultados en buscadores de vuelos, usando las funciones más útiles.</p></li>
+<li><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42zM7.5 7.5h.01"/></svg>Identificación de descuentos reales</h3><p>Te explicamos cómo reconocer cuando una oferta es auténtica y evitar confusiones con precios inflados.</p></li>
+<li><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Fechas clave para obtener descuentos</h3><p>Te mostramos cuáles son los momentos del año en Colombia cuando suelen aparecer más promociones y precios exclusivos.</p></li>
+<li><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Tips según aerolínea</h3><p>Consejos para encontrar mejores tarifas en aerolíneas como Avianca, latam y otras, según sus políticas.</p></li>
+<li><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Alertas y herramientas útiles</h3><p>Recomendaciones de apps y opciones para recibir notificaciones cuando bajan los precios.</p></li></ul>
+<div class="alcance uno"><div class="si"><h3>Qué incluye</h3><ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Guía informativa paso a paso</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Consejos para ahorrar en vuelos</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Explicación de fechas con descuentos</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tips de búsqueda en portales y aerolíneas</span></li></ul></div></div>
+</div></section>
+<section class="sec" id="como-funciona"><div class="ancho"><div class="encabezado"><h2>Pasos para aprovechar la guía</h2></div><ol class="pr-linea"><li><div><h3>Lee la información</h3><p>Encuentra todos los pasos y recomendaciones en la página.</p></div></li>
+<li><div><h3>Consulta tus dudas</h3><p>Si tienes preguntas, puedes escribir por WhatsApp para aclararlas.</p></div></li>
+<li><div><h3>Aplica los consejos</h3><p>Usa la información al buscar vuelos en portales o directamente con aerolíneas.</p></div></li>
+<li><div><h3>Recibe tips adicionales</h3><p>Al consultar, puedes obtener recomendaciones según tu destino o fechas de viaje.</p></div></li></ol></div></section>
+<section class="sec tenue"><div class="ancho be-foto"><img src="imagenes/mano-escribiendo-en-libreta-junto-a-detalle-1024.jpg" srcset="imagenes/mano-escribiendo-en-libreta-junto-a-detalle-640.jpg 640w, imagenes/mano-escribiendo-en-libreta-junto-a-detalle-1024.jpg 1024w" sizes="(max-width:900px) 94vw, 520px" width="1024" height="490" alt="Mano escribiendo en libreta junto a laptop y mapa sobre una mesa" loading="lazy" decoding="async"><div><h2>Lo que logras al saber buscar vuelos económicos</h2><ul><li><h3>Más posibilidades al viajar</h3><p>Conoces cómo comparar y elegir entre más destinos con precios bajos.</p></li>
+<li><h3>Ahorro en cada vuelo</h3><p>Detectar descuentos reales te ayuda a gastar menos en tus trayectos.</p></li>
+<li><h3>Información útil y directa</h3><p>Recibes explicaciones sencillas, sin intermediarios ni cobros.</p></li>
+<li><h3>Detecta ofertas especiales</h3><p>Aprendes cuándo y dónde buscar para encontrar precios exclusivos.</p></li></ul></div></div></section>
+<section class="sec"><div class="ancho dos"><h2>Recomendaciones útiles para buscar vuelos económicos</h2><div class="prosa"><p>Para encontrar vuelos económicos es clave comparar precios en varios portales y aprovechar filtros de búsqueda. Revisa diferentes fechas y horarios, ya que cambiar un día o una hora puede bajar mucho el costo del tiquete.</p>
+<p>En Colombia, las aerolíneas suelen publicar promociones en fechas especiales o temporadas bajas. Es fundamental identificar estos momentos y verificar siempre que los descuentos sean legítimos antes de tomar una decisión.</p>
+<p>Activa alertas de precios y revisa frecuentemente los buscadores recomendados. Si tienes dudas sobre cómo configurarlas o necesitas ayuda, puedes escribir por WhatsApp y recibir una guía sencilla, sin trámites ni pagos.</p></div></div></section>
+<section class="sec" id="nosotros"><div class="ancho nos izquierda"><div><h2>Quién responde y cómo se atiende</h2><div class="prosa"><p>La responsable es Carol Johana Ramírez Parra, persona natural ubicada en Bogotá. La página está diseñada para que cualquier usuario pueda entender cómo buscar vuelos económicos de forma autónoma.</p>
+<p>Las consultas se atienden directamente por WhatsApp de lunes a domingo, entre 8:00 a.m. y 5:00 p.m. Recibes respuestas claras, sin procesos de venta ni intermediarios.</p></div><dl class="ficha"><div><dt>Responsable</dt><dd>CAROL JOHANA RAMIREZ PARRA</dd></div><div><dt>Dirección</dt><dd>Diagonal 78 # 20C-71,, Bogota, colombia</dd></div></dl></div><div class="foto"><img src="imagenes/edificios-altos-y-luces-en-una-nosotros-1024.jpg" srcset="imagenes/edificios-altos-y-luces-en-una-nosotros-640.jpg 640w, imagenes/edificios-altos-y-luces-en-una-nosotros-1024.jpg 1024w" sizes="(max-width:900px) 94vw, 520px" width="1024" height="683" alt="Edificios altos y luces en una calle de Bogotá de noche" loading="lazy" decoding="async"></div></div></section>
+<section class="sec tenue" id="preguntas"><div class="ancho dos"><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿En qué fechas hay más descuentos en vuelos?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>Normalmente aparecen en temporadas bajas, eventos especiales o campañas de aerolíneas en Colombia.</p></details>
+<details><summary>¿Hay que pagar para recibir esta información?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>No, todo el contenido es explicativo y no tiene ningún costo.</p></details>
+<details><summary>¿Dónde se pueden aplicar los consejos?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>Puedes usarlos al buscar vuelos en portales web o directamente con las aerolíneas mencionadas.</p></details>
+<details><summary>¿Puedo recibir recomendaciones personalizadas?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí, puedes escribir por WhatsApp para resolver dudas sobre cómo buscar vuelos económicos.</p></details>
+<details><summary>¿La página vende o reserva tiquetes?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>No, solo se ofrece información y recomendaciones. No se venden ni se gestionan boletos.</p></details>
+<details><summary>¿Cuáles aerolíneas suelen tener más ofertas?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>Frecuentemente hay promociones en aerolíneas como Avianca, latam y otras, según la temporada.</p></details>
+<details><summary>¿Desde qué ciudades de Colombia puedo consultar?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>La información sirve para viajeros de todo el país, aunque la atención es desde Bogotá.</p></details>
+<details><summary>¿Qué ocurre después de escribir por WhatsApp?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary><p>Recibes respuesta directa, con aclaraciones o tips adicionales para tu búsqueda de vuelos.</p></details></div></div></section>
+<section class="sec" id="contacto"><div class="ancho contacto">
+<div><h2>Consulta tu caso por WhatsApp</h2><p class="lead">Después de escribir, obtendrás una respuesta personalizada con la información necesaria para buscar vuelos económicos.</p>
+<ul class="vias"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><span>Teléfono</span><a href="tel:+573101234567">+57 310 123 4567</a></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><span>Correo</span><a href="mailto:mrscout606@gmail.com">mrscout606@gmail.com</a></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span>Dirección</span>Diagonal 78 # 20C-71,, Bogota, colombia</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><span>Horario</span>Lunes a domingo de 8:00 a.m. a 5:00 p.m.</span></li></ul></div>
+<form id="formulario">
+<div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required></div>
+<div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" required></div>
+<div class="campo"><label for="correo">Correo (opcional)</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="120"></div>
+<div class="campo"><label for="mensaje">¿Qué necesitas?</label><textarea id="mensaje" name="mensaje" maxlength="2000" required></textarea></div>
 
-    <header>
-        <div class="container nav-container">
-            <a href="#" class="logo">ElectroGuía Bogotá</a>
-            <ul class="nav-links">
-                <li><a href="#beneficios">Entender</a></li>
-                <li><a href="#metodologia">Aplicar</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </div>
-    </header>
+<label class="acepto"><input type="checkbox" name="acepto" value="si" required><span>Autorizo el tratamiento de mis datos para responder esta solicitud, según la <a href="politica-de-privacidad.html">política de privacidad</a>.</span></label>
+<button class="btn" type="submit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Enviar por WhatsApp</button>
+<p class="nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Usamos tus datos solo para contactarte por esta solicitud. No pedimos contraseñas ni datos bancarios.</p>
+</form></div></section>
+</main>
+<footer><div class="ancho">
+<div class="rej">
+<div><p class="t">vuelahoy</p><p>Responsable: CAROL JOHANA RAMIREZ PARRA (persona natural)</p><p style="margin-top:.9rem">Sitio independiente de CAROL JOHANA RAMIREZ PARRA. No es una página de Aerolíneas como Avianca y latam entre otras ni actúa en su nombre. Las marcas mencionadas pertenecen a sus titulares.</p></div>
+<div><p class="t">Contacto</p><ul>
+<li><a href="tel:+573101234567">+57 310 123 4567</a></li>
+<li><a href="mailto:mrscout606@gmail.com">mrscout606@gmail.com</a></li>
+<li>Diagonal 78 # 20C-71,, Bogota, colombia</li>
+<li>Lunes a domingo de 8:00 a.m. a 5:00 p.m.</li></ul></div>
+<div><p class="t">Información legal</p><ul>
+<li><a href="politica-de-privacidad.html">Política de privacidad</a></li>
+<li><a href="terminos-y-condiciones.html">Términos y condiciones</a></li>
+<li><a href="politica-de-cookies.html">Política de cookies</a></li>
+</ul></div>
+</div>
+<p class="pie">© 2026 CAROL JOHANA RAMIREZ PARRA. </p>
+</div></footer>
 
-    <section class="hero">
-        <div class="container">
-            <h1>Desentrañando la Electricidad en Bogotá: Tu Guía Completa para un Hogar Seguro y Eficiente</h1>
-            <p>Este es un SITIO EXCLUSIVAMENTE EDUCATIVO, a modo de tutorial, y NO intenta suplantar a ninguna entidad oficial, pública ni privada. Aprende a entender tu sistema eléctrico, optimizar tu consumo y garantizar la seguridad en tu hogar bogotano.</p>
-            <a href="#contacto" class="btn">Explora Nuestras Guías de Seguridad Eléctrica</a>
-        </div>
-    </section>
-
-    <section id="beneficios" class="benefits">
-        <div class="container">
-            <h2 class="section-title">Pilares de la Gestión Eléctrica Doméstica</h2>
-            <p class="section-subtitle">Explora los conceptos esenciales para un uso inteligente y seguro de la energía eléctrica en tu hogar.</p>
-            <div class="grid-3">
-                <div class="card">
-                    <span class="card-icon">🧠</span>
-                    <h3>Entendiendo tu Factura Eléctrica</h3>
-                    <p>Descifra cada componente de tu recibo de Codensa (Enel Colombia). Aprende a identificar consumo, cargos fijos, subsidios y cómo verificar posibles inconsistencias para tener un control total de tus gastos.</p>
-                </div>
-                <div class="card">
-                    <span class="card-icon">🦮</span>
-                    <h3>Seguridad Eléctrica en Casa</h3>
-                    <p>Guías paso a paso para identificar riesgos comunes: cables en mal estado, sobrecargas en tomas, o aparatos defectuosos. Consejos fundamentales para el uso seguro de electrodomésticos y la protección de tu familia y bienes.</p>
-                </div>
-                <div class="card">
-                    <span class="card-icon">❤️</span>
-                    <h3>Ahorro Energético Inteligente</h3>
-                    <p>Descubre estrategias prácticas y sencillas para reducir tu consumo sin sacrificar comodidad. Desde la elección de bombillos LED hasta hábitos de uso eficiente de tus aparatos, cada pequeño cambio suma un gran ahorro.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="metodologia" class="services">
-        <div class="container">
-            <h2 class="section-title">Guías Prácticas para tu Hogar Bogotano</h2>
-            <p class="section-subtitle">Ofrecemos tutoriales y consejos aplicables a la realidad eléctrica de Bogotá, para que tomes el control de tu energía.</p>
-
-            <div class="service-row">
-                <div class="service-content">
-                    <h3>Diagnóstico Básico de Problemas Comunes</h3>
-                    <p>Aprende a identificar las causas detrás de un apagón repentino, un breaker que se baja constantemente o un electrodoméstico que no funciona. Te guiamos para diferenciar problemas menores que podrías resolver tú mismo de situaciones que requieren la intervención urgente de un profesional certificado.</p>
-                </div>
-                <div class="service-image">
-                    <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Panel eléctrico doméstico con breakers">
-                </div>
-            </div>
-
-            <div class="service-row">
-                <div class="service-content">
-                    <h3>Instalaciones Eléctricas: Lo Básico que Debes Saber</h3>
-                    <p>Entiende los componentes clave de una instalación eléctrica residencial: desde el medidor y la caja de breakers, hasta el cableado interno y las tomas de corriente. Conoce la importancia de un buen mantenimiento preventivo y cuándo es crucial llamar a un electricista certificado para evitar riesgos mayores.</p>
-                </div>
-                <div class="service-image">
-                    <img src="https://images.unsplash.com/photo-1546975490-e8b92a360b24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diagrama de cableado eléctrico residencial">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="proof">
-        <div class="container">
-            <h2 class="section-title">Testimonios de Aprendizaje en Bogotá</h2>
-            <p class="section-subtitle">Miles de usuarios en Bogotá han mejorado su relación con la electricidad gracias a nuestras guías educativas.</p>
-            <div class="proof-box">
-                "Gracias a las explicaciones claras de ElectroGuía Bogotá, finalmente entendí por qué mi factura de luz era tan alta y pude aplicar consejos sencillos para reducirla. ¡Ahora me siento más seguro y con control sobre el consumo de mi hogar, sin necesidad de ser un experto!"
-                <br><br><strong>— María C., Residente de Suba, Bogotá</strong>
-            </div>
-        </div>
-    </section>
-
-    <section id="contacto" class="contact-section">
-        <div class="container contact-grid">
-            <div class="contact-info">
-                <h3>Contáctanos para Aprender Más</h3>
-                <p style="margin-bottom: 20px; color: #d1d5db;">Si tienes dudas sobre nuestras guías o sugerencias específicas, nuestro equipo educativo está listo para orientarte. Recuerda: este es un SITIO EXCLUSIVAMENTE EDUCATIVO y NO ofrece servicios técnicos ni comerciales.</p>
-                
-                <ul class="info-list">
-                    <li>📍 <strong>Dirección:</strong> Diagonal 78 # 20C-71, Bogotá, Colombia (Sede Educativa)</li>
-                    <li>✉️ <strong>Correo:</strong> info@electroguia.com.co</li>
-                    <li>📞 <strong>Teléfono:</strong> 310 123 4567</li>
-                    <li>🕒 <strong>Horario:</strong> Lunes a Viernes: 9:00 am - 6:00 pm (Solo para consultas educativas)</li>
-                    <li>👤 <strong>Responsable:</strong> Equipo Educativo ElectroGuía Bogotá</li>
-                </ul>
-
-                <div class="disclaimer">
-                    <strong>Aviso Importante (Políticas):</strong> Este sitio, ElectroGuía Bogotá, es EXCLUSIVAMENTE EDUCATIVO. NO somos una empresa de servicios eléctricos, NO ofrecemos reparaciones, instalaciones, diagnósticos técnicos ni comercializamos productos. Toda la información aquí provista es para fines didácticos y NO intenta suplantar la labor de electricistas certificados o entidades reguladoras como Enel Colombia. Para cualquier intervención eléctrica, consulte siempre a un profesional cualificado.
-                </div>
-            </div>
-
-            <div class="contact-form">
-                <form id="dogroll-form">
-                    <div class="form-group">
-                        <label for="nombre">Tu Nombre Completo</label>
-                        <input type="text" id="nombre" required placeholder="Ej. Ana María Rodríguez">
-                    </div>
-                    <div class="form-group">
-                        <label for="perro">Tu Localidad en Bogotá (Opcional)</label>
-                        <input type="text" id="perro" required placeholder="Ej. Chapinero, Kennedy, Suba">
-                    </div>
-                    <div class="form-group">
-                        <label for="correo">Correo Electrónico</label>
-                        <input type="email" id="correo" required placeholder="tucorreo@ejemplo.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="mensaje">¿Sobre qué tema eléctrico deseas más información?</label>
-                        <textarea id="mensaje" required placeholder="Ej. Cómo interpretar mi factura, consejos para ahorrar energía, seguridad en el hogar..."></textarea>
-                    </div>
-                    <button type="submit" class="btn" style="width: 100%;">Enviar Consulta Educativa</button>
-                    <div id="form-message"></div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="politica-de-privacidad.html">Política de Privacidad</a> | 
-                <a href="terminos-y-condiciones.html">Términos y Condiciones</a>
-            </div>
-            <p>&copy; 2026 ElectroGuía Bogotá - Sitio EXCLUSIVAMENTE EDUCATIVO. NO suplantamos a entidades oficiales. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById('dogroll-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const msgBox = document.getElementById('form-message');
-            msgBox.textContent = '¡Gracias por tu consulta educativa! Hemos recibido tu mensaje de forma segura. Nos contactaremos al correo proporcionado en nuestro horario de atención para brindarte la información que buscas.';
-            msgBox.className = 'success-msg';
-            msgBox.style.display = 'block';
-            this.reset();
-        });
-    </script>
+<div class="fijo"><a class="btn btn-linea" href="tel:+573101234567"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar</a><a class="btn" href="#contacto">Consultar por WhatsApp</a></div>
+<script>
+(function(){
+var b=document.querySelector('.abrir'),m=document.getElementById('menu');
+function cerrar(){m.classList.remove('abierto');b.setAttribute('aria-expanded','false')}
+b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(m.classList.toggle('abierto')))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))cerrar()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+var f=document.getElementById('formulario');
+f.addEventListener('submit',function(e){e.preventDefault();
+var v=function(n){return f.elements[n].value.trim()};
+var t=['Hola, escribo desde vuelahoy.onrender.com.','Nombre: '+v('nombre'),'Teléfono: '+v('telefono')].concat(v('correo')?['Correo: '+v('correo')]:[],['Mensaje: '+v('mensaje')]).join('\n');
+window.open('https://wa.me/573101234567?text='+encodeURIComponent(t),'_blank','noopener')});
+})();
+</script>
 </body>
 </html>
